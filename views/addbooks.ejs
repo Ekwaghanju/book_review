@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add a Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <%- include("partials/navheader.ejs") %>
+
+        <div class="container py-5">
+            <h1 class="mb-4 text-center display-5">📚 Add a New Book</h1>
+            <p class="disappearing_text text-center text-danger "><%= error %></p>
+
+            <form action="/add" method="POST" class="border p-4 rounded shadow-sm bg-light">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Book Title</label>
+                    <input type="text" name="title" id="title" class="form-control" placeholder="e.g. The Alchemist"
+                        required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="author" class="form-label">Author</label>
+                    <input type="text" name="author" id="author" class="form-control" placeholder="e.g. Paulo Coelho" />
+                </div>
+
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Your Notes / Review</label>
+                    <textarea name="notes" id="notes" class="form-control" rows="4"
+                        placeholder="Write your thoughts here..." required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Rating</label>
+                    <select name="rating" id="rating" class="form-select" required>
+                        <option selected disabled value="">Select a rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 - Good)</option>
+                        <option value="3">⭐⭐⭐ (3 - Average)</option>
+                        <option value="2">⭐⭐ (2 - Poor)</option>
+                        <option value="1">⭐ (1 - Bad)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="reader_name" class="form-label">Reader Name</label>
+                    <input type="text" name="reader_name" id="reader_name" class="form-control"
+                        placeholder="e.g. Ekwaghanju Theodore" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="date_read" class="form-label">Date Read</label>
+                    <input type="date" name="date_read" id="date_read" class="form-control" required />
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success px-4">Add Book</button>
+                </div>
+            </form>
+        </div>
+
+        <%- include("partials/footer.ejs") %>
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

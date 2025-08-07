@@ -1,0 +1,125 @@
+<!-- views/review.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <title>
+            <%= data.title %> | Book Review
+        </title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+            crossorigin="anonymous" />
+        <!-- Font Awesome CDN (latest version) -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+
+        <style>
+        .star-rating i {
+            font-size: 1.2rem;
+        }
+
+        .book-notes {
+            white-space: pre-wrap;
+        }
+    </style>
+    </head>
+
+    <body>
+        <!-- Navbar -->
+        <%- include("partials/navheader.ejs") %>
+
+        <!-- Main content -->
+        <div class="container my-5">
+            <div class="row g-4 align-items-start">
+                <div class="col-md-4">
+                    <img src="<%= data.cover_url %>"
+                        class="img-fluid rounded shadow" alt="Book Cover" />
+                </div>
+                <div class="col-md-8">
+                    <h2 class="mb-0">
+                        <%= data.title %>
+                    </h2>
+                    <h5 class="text-muted mb-3">by <%= data.author %>
+                    </h5>
+
+                    <!-- Rating -->
+                    <div class="star-rating text-warning mb-3">
+                        <% for (let i=1; i <=5; i++) { %>
+                        <% if (i <=data.rating) { %>
+                        <i class="fas fa-star"></i>
+                        <% } else { %>
+                        <i class="far fa-star"></i>
+                        <% } %>
+                        <% } %>
+                    </div>
+
+                    <p>
+                        <strong>Reader:</strong>
+                        <%= data.reader_name %>
+                    </p>
+                    <p>
+                        <strong>Date Read:</strong>
+                        <%= new Date(data.date_read).toLocaleDateString() %>
+                    </p>
+                    <p>
+                        <strong>Created At:</strong>
+                        <%= new Date(data.created_at).toLocaleString() %>
+                    </p>
+
+                    <hr />
+
+                    <h5>Notes</h5>
+                    <div id="text">
+                        <p>
+                            <%= data.notes %>
+                        </p>
+                    </div>
+
+                    <div id="nonText" style="display: none">
+                        <form id="editForm" action="/edit/<%= data.id %>" method="POST">
+  <textarea name="notes" id="editNotes" class="form-control" rows="5"><%= data.notes %></textarea>
+  <button type="submit" class="btn btn-success mt-2">Save</button>
+  <button type="button" class="btn btn-secondary mt-2" onclick="enableEdit()">Cancel</button>
+</form>
+
+                    </div>
+
+                    <button id="editBtn" class="btn btn-warning btn-sm mt-2"
+                        onclick="enableEdit(event)">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+
+                    <div>
+                        <a href="/" class="btn btn-outline-success mt-4">← Back
+                            to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <%- include("partials/footer.ejs") %>
+
+        <script>
+                function enableEdit(event) {
+                    const idText = document.getElementById("text");
+                    const idArea = document.getElementById("nonText");
+                    const editBtn = document.getElementById("editBtn");
+
+                    if (idArea.style.display === "none") {
+                        idText.style.display = "none";
+                        idArea.style.display = "block";
+                        editBtn.style.display = "none"
+                    } else {
+                        idText.style.display = "block";
+                        idArea.style.display = "none";
+                        editBtn.style.display = "block"
+                    }
+                }
+            </script>
+    </body>
+
+</html>

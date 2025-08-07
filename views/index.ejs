@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Book Review Home</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+            crossorigin="anonymous">
+        <!-- Font Awesome CDN (latest version) -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+        <link rel="stylesheet" href="/main.css">
+    </head>
+
+    <body>
+
+        <!-- Navbar -->
+        <%- include("partials/navheader.ejs") %>
+
+        <!-- Hero Section -->
+        <section class="bg-light py-5 text-center">
+            <div class="container">
+                <h1 class="display-4">Welcome to BookReview</h1>
+                <p class="lead">Track your reading, rate your favorite books,
+                    and share notes with others!</p>
+                <a href="addBooks" class="btn btn-success btn-lg">Start Adding
+                    Books</a>
+            </div>
+        </section>
+
+        <!-- Featured Books (placeholder cards) -->
+        <section class="container my-5">
+            
+            <h2 class="text-center mb-4">Books Read</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <% datas.forEach((data)=>{%>
+                <div class="col">
+                    <a href="/review/<%= data.id %>" class="text-decoration-none text-dark">
+                        <div class="card h-100">
+                        <img src="<%= data.cover_url %>" class="card-img-top"
+                            style="width: 100%; height: 400px; object-fit: cover;"
+                            alt="Book Cover">
+                        </a>
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <%= data.title %>
+                            </h5>
+                            <p class="card-text truncate">
+                                <%= data.notes %>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <div >
+                                <!-- Star rating display -->
+                                <div class="mb-2 text-warning">
+                                    <% for (let i = 1; i <= 5; i++) { %>
+                                    <% if (i <= data.rating) { %>
+                                    <i class="fas fa-star"></i>
+                                    <% } else { %>
+                                    <i class="far fa-star"></i>
+                                    <% } %>
+                                    <% } %>
+                                </div>
+
+                            </div>
+                            <div >
+                                <form action="/delete/<%= data.id %>"
+                                    method="POST" style="display: inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this book?')">
+                                    <button type="submit"
+                                        style="border: none; background: none; padding: 0;">
+                                        <i
+                                            class="fas fa-trash-alt text-danger"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            </div>
+                            
+
+                        </div>
+                    </div>
+                    
+                </div>
+                <% }) %>
+                <!-- Repeat above column as needed -->
+
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="bg-success text-white py-5">
+            <div class="container text-center">
+                <h2>What Readers Are Saying</h2>
+                <p class="lead">“This app helped me stay on track with my
+                    reading goals!” – Jane D.</p>
+                <p class="lead">“I love seeing my notes organized by book!” –
+                    Michael T.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <%- include("partials/footer.ejs") %>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+
+            </script>
+    </body>
+
+</html>
